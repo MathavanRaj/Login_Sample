@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>User Login + Admin Dashboard</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #eef3f8;
+        padding: 20px;
+    }
+ 
+    .login-box {
+        background: #fff;
+        width: 350px;
+        padding: 25px;
+        margin: 50px auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+ 
+    .login-box h2 {
+        margin-bottom: 20px;
+    }
+ 
+    .login-box input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+ 
+    .login-box button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        background: #1e88e5;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+ 
+    .login-box button:hover {
+        background: #1565c0;
+    }
+ 
+    .dashboard {
+        display: none;
+        text-align: center;
+    }
+ 
+    .menu-btn {
+        width: 260px;
+        padding: 15px;
+        margin: 10px;
+        border-radius: 8px;
+        background: #fff;
+        border: 1px solid #ccc;
+        cursor: pointer;
+        display: inline-block;
+        font-size: 16px;
+    }
+ 
+    .menu-btn:hover {
+        background: #1e88e5;
+        color: white;
+    }
+ 
+    .section {
+        display: none;
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        width: 500px;
+        margin: 30px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+ 
+    .back-btn {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #1e88e5;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        border: none;
+    }
+</style>
+ 
+<script>
+    function userLogin() {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+    }
+ 
+    function openSection(id) {
+        document.getElementById("dashboard").style.display = "none";
+        document.getElementById(id).style.display = "block";
+    }
+ 
+    function goBack() {
+        document.querySelectorAll(".section").forEach(s => s.style.display = "none");
+        document.getElementById("dashboard").style.display = "block";
+    }
+</script>
+</head>
+ 
+<body>
+ 
+<div id="login" class="login-box">
+    <h2>User Login</h2>
+ 
+    <input type="text" placeholder="Enter Username" required>
+    <input type="password" placeholder="Enter Password" required>
+ 
+    <button onclick="userLogin()">Login</button>
+</div>
+ 
+<div id="dashboard" class="dashboard">
+    <h2>Admin Dashboard</h2>
+ 
+    <button class="menu-btn" onclick="openSection('users')">View Registered Users</button>
+    <button class="menu-btn" onclick="openSection('verify')">User Verification</button>
+    <button class="menu-btn" onclick="openSection('emi')">Activate EMI Cards</button>
+    <button class="menu-btn" onclick="openSection('accounts')">Manage User Accounts</button>
+</div>
+ 
+ 
+<div id="users" class="section">
+    <h3>Registered Users</h3>
+    <p>List of all registered users will be displayed here.</p>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+ 
+<div id="verify" class="section">
+    <h3>User Verification</h3>
+    <p>Admin can verify user documents here.</p>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+ 
+<div id="emi" class="section">
+    <h3>Activate EMI Cards</h3>
+    <p>Admin can activate the EMI cards after approval.</p>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+ 
+<div id="accounts" class="section">
+    <h3>Manage User Accounts</h3>
+    <p>Admin can update or disable user accounts here.</p>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+ 
+</body>
+</html>
